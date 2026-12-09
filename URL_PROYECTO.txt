@@ -4,18 +4,16 @@
   Alumno: Jonathan Rodríguez
 =====================================================================
 
->> COMPLETAR DESPUÉS DEL DESPLIEGUE (reemplazar lo que está en MAYÚSCULAS)
-
 ---------------------------------------------------------------------
 1) APLICACIÓN EN LA NUBE (frontend en Amazon S3)
 ---------------------------------------------------------------------
-   http://NOMBRE-BUCKET.s3-website-us-east-1.amazonaws.com
+   http://pulsofest-jrodriguez-2026.s3-website-us-east-1.amazonaws.com
 
 ---------------------------------------------------------------------
 2) API REST (backend Spring Boot en EC2 con Docker)
 ---------------------------------------------------------------------
-   http://TU_ELASTIC_IP/api/productos      (lista pública de salones)
-   http://TU_ELASTIC_IP/api/categorias     (lista pública de categorías)
+  http://54.198.6.18/api/productos      (lista pública de salones)
+  http://54.198.6.18/api/categorias     (lista pública de categorías)
 
    Swagger: apagado en producción por seguridad (SWAGGER_ENABLED=false).
    Para mostrarlo: en local -> http://localhost:8080/swagger-ui.html
@@ -23,15 +21,19 @@
 ---------------------------------------------------------------------
 3) CÓDIGO FUENTE (GitHub)
 ---------------------------------------------------------------------
-   Repositorio:  https://github.com/USUARIO/pulsofest
-   Backend:      https://github.com/USUARIO/pulsofest/tree/main/backend
-   Frontend:     https://github.com/USUARIO/pulsofest/tree/main/frontend
+   Repositorio:  https://github.com/JonathanR40/pulsofest
+   Backend:      https://github.com/JonathanR40/pulsofest/tree/main/backend
+   Frontend:     https://github.com/JonathanR40/pulsofest/tree/main/frontend
 
 ---------------------------------------------------------------------
 4) CUENTAS PARA PROBAR (en la nube)
 ---------------------------------------------------------------------
-   Administrador: admin@pulsofest.com   / (ADMIN_PASSWORD de .env.prod)
-   Usuario:       usuario@pulsofest.com / (DEMO_USER_PASSWORD de .env.prod)
+   Administrador: admin@pulsofest.com / admin123 (ADMIN_PASSWORD de .env.prod)
+( sino funciona admin123 usar AdminPulso2026)
+
+   Usuario: usuario@pulsofest.com / usuario123 (DEMO_USER_PASSWORD de .env.prod)
+( sino funciona usuario123 usar UsuarioPulso2026)
+
    (o registrar una cuenta nueva desde "Registrarse")
 
    Tarjetas de prueba (pago simulado):
@@ -42,10 +44,10 @@
 5) INFRAESTRUCTURA AWS (Learner Lab, región us-east-1)
 ---------------------------------------------------------------------
    EC2:            pulsofest-api (t3.small, Amazon Linux 2023)
-   IP elástica:    TU_ELASTIC_IP
+   IP elástica:    54.198.6.18
    Grupo seg.:     pulsofest-sg  (22 solo Mi IP, 80 público)
    Contenedores:   pulsofest-prod-api-1 (Spring Boot) + pulsofest-prod-mysql-1 (MySQL 8.4)
-   Bucket S3:      NOMBRE-BUCKET (hosting estático, política solo s3:GetObject)
+   Bucket S3:      pulsofest-jrodriguez-2026 (hosting estático, política solo s3:GetObject)
 
    Nota: el Learner Lab apaga la EC2 al terminar cada sesión. Para que la
    aplicación responda, hay que presionar "Start Lab" y esperar 1-2 minutos.
