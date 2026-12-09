@@ -1,0 +1,10 @@
+// Configuración para que VS Code reconozca los tipos de Jasmine en las pruebas.
+// No afecta a "npm run build" (que solo revisa src/).
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.tests.tsbuildinfo",
+    "types": ["jasmine", "vite/client"]
+  },
+  "include": ["./**/*", "../src"]
+}

@@ -1,0 +1,219 @@
+{
+  "categorias": [
+    {
+      "id": "piscina",
+      "nombre": "Piscina de Verano",
+      "descripcion": "Salones con piscina, deck y ambiente tropical.",
+      "color": "#00B8D9",
+      "icono": "bi-water"
+    },
+    {
+      "id": "despedida",
+      "nombre": "Despedida de Soltero/a",
+      "descripcion": "Barra de tragos, photobooth y ambientación a medida.",
+      "color": "#FF2E6E",
+      "icono": "bi-cup-straw"
+    },
+    {
+      "id": "cumpleanos",
+      "nombre": "Cumpleaños",
+      "descripcion": "Loft y terrazas coloridas para tu día especial.",
+      "color": "#FFC93C",
+      "icono": "bi-balloon-heart"
+    },
+    {
+      "id": "graduacion",
+      "nombre": "Graduación",
+      "descripcion": "Salones elegantes para cerrar un ciclo con estilo.",
+      "color": "#6C2BD9",
+      "icono": "bi-mortarboard"
+    },
+    {
+      "id": "electronica",
+      "nombre": "Fiesta Electrónica",
+      "descripcion": "Sonido profesional, láseres y DJ para los eventos más intensos.",
+      "color": "#150826",
+      "icono": "bi-soundwave"
+    }
+  ],
+  "productos": [
+    {
+      "id": "1",
+      "nombre": "Splash Rooftop",
+      "categoriaId": "piscina",
+      "descripcion": "Salón con piscina climatizada, deck y zona de camastros. Ideal para fiestas de verano.",
+      "precio": 450000,
+      "capacidad": 60,
+      "imagen": "https://picsum.photos/seed/splash1/600/400",
+      "destacado": true
+    },
+    {
+      "id": "2",
+      "nombre": "Blue Lagoon Pool Club",
+      "categoriaId": "piscina",
+      "descripcion": "Piscina infinita con vista panorámica, barra tropical y música en vivo.",
+      "precio": 620000,
+      "precioOferta": 540000,
+      "capacidad": 90,
+      "imagen": "https://picsum.photos/seed/lagoon2/600/400"
+    },
+    {
+      "id": "3",
+      "nombre": "Noche de Solteras VIP",
+      "categoriaId": "despedida",
+      "descripcion": "Salón temático con barra de cócteles, photobooth y ambientación rosa neón.",
+      "precio": 380000,
+      "capacidad": 40,
+      "imagen": "https://picsum.photos/seed/despe1/600/400",
+      "destacado": true
+    },
+    {
+      "id": "4",
+      "nombre": "Last Ride Boys Lounge",
+      "categoriaId": "despedida",
+      "descripcion": "Espacio lounge con zona de juegos, pantalla gigante y barra de tragos.",
+      "precio": 400000,
+      "precioOferta": 349000,
+      "capacidad": 35,
+      "imagen": "https://picsum.photos/seed/despe2/600/400"
+    },
+    {
+      "id": "5",
+      "nombre": "Candy Birthday Loft",
+      "categoriaId": "cumpleanos",
+      "descripcion": "Loft colorido con mesa de dulces, globos gigantes y zona de fotos.",
+      "precio": 280000,
+      "capacidad": 50,
+      "imagen": "https://picsum.photos/seed/cumple1/600/400"
+    },
+    {
+      "id": "6",
+      "nombre": "Sunset Terrace Party",
+      "categoriaId": "cumpleanos",
+      "descripcion": "Terraza al aire libre con decoración pastel y luces cálidas.",
+      "precio": 310000,
+      "precioOferta": 269000,
+      "capacidad": 70,
+      "imagen": "https://picsum.photos/seed/cumple2/600/400"
+    },
+    {
+      "id": "7",
+      "nombre": "Toga Grad Hall",
+      "categoriaId": "graduacion",
+      "descripcion": "Salón elegante con escenario, pantalla LED y servicio de catering.",
+      "precio": 520000,
+      "capacidad": 120,
+      "imagen": "https://picsum.photos/seed/grad1/600/400"
+    },
+    {
+      "id": "8",
+      "nombre": "Future Grads Sky Bar",
+      "categoriaId": "graduacion",
+      "descripcion": "Sky bar con vista a la ciudad, ideal para celebrar el cierre de ciclo.",
+      "precio": 560000,
+      "capacidad": 100,
+      "imagen": "https://picsum.photos/seed/grad2/600/400"
+    },
+    {
+      "id": "9",
+      "nombre": "Neon Bass Warehouse",
+      "categoriaId": "electronica",
+      "descripcion": "Galpón industrial con sistema de sonido Funktion-One, láseres y VJ en vivo.",
+      "precio": 700000,
+      "capacidad": 250,
+      "imagen": "https://picsum.photos/seed/electro1/600/400",
+      "destacado": true
+    },
+    {
+      "id": "10",
+      "nombre": "Underground Techno Club",
+      "categoriaId": "electronica",
+      "descripcion": "Club subterráneo con cabina profesional, humo bajo y luces estroboscópicas.",
+      "precio": 650000,
+      "precioOferta": 590000,
+      "capacidad": 200,
+      "imagen": "https://picsum.photos/seed/electro2/600/400"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Administrador",
+      "email": "admin@pulsofest.com",
+      "passwordHash": "$2b$10$Gou1Cyp3lJAZQipikpwpWuK88Z1oSxLkUGhaNV.WI/85DHkJ6bRdi",
+      "rol": "admin",
+      "telefono": "+56911111111"
+    },
+    {
+      "id": "2",
+      "nombre": "Fernandito Torres",
+      "email": "usuario@pulsofest.com",
+      "passwordHash": "$2b$10$ZudEpMY/GJvgYR7jYK/xFuGiQYg6R1dc2HItnGrE7gRnpH3FR3OKm",
+      "rol": "usuario",
+      "telefono": "+56922222222"
+    },
+    {
+      "nombre": "pruebas1",
+      "email": "pruebas1@pruebas.com",
+      "passwordHash": "$2b$10$1s9waiN/4jGXNACkZrr0/uYz7wiZNO37e2ZoLyYPnfwLVeO3Edx0a",
+      "rol": "usuario",
+      "telefono": "+56 9 65432345",
+      "id": "-fHhl0MizFU"
+    }
+  ],
+  "ordenes": [
+    {
+      "id": "1",
+      "codigo": "PF-DEMO01",
+      "usuarioId": "2",
+      "cliente": {
+        "nombre": "Fernandito Torres",
+        "email": "usuario@pulsofest.com",
+        "telefono": "+56922222222",
+        "fechaEvento": "2026-12-12",
+        "comentarios": "Cumpleaños número 25"
+      },
+      "items": [
+        {
+          "productoId": "5",
+          "nombre": "Candy Birthday Loft",
+          "precioUnitario": 280000,
+          "cantidad": 1,
+          "subtotal": 280000
+        }
+      ],
+      "total": 280000,
+      "metodoPago": "credito",
+      "ultimos4": "1111",
+      "estado": "pagada",
+      "fecha": "2026-11-02T18:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "codigo": "PF-DEMO02",
+      "usuarioId": "2",
+      "cliente": {
+        "nombre": "Fernandito Torres",
+        "email": "usuario@pulsofest.com",
+        "telefono": "+56922222222",
+        "fechaEvento": "2026-12-20"
+      },
+      "items": [
+        {
+          "productoId": "9",
+          "nombre": "Neon Bass Warehouse",
+          "precioUnitario": 700000,
+          "cantidad": 1,
+          "subtotal": 700000
+        }
+      ],
+      "total": 700000,
+      "metodoPago": "debito",
+      "ultimos4": "0000",
+      "estado": "rechazada",
+      "motivoRechazo": "El banco rechazó la tarjeta. Prueba con otro medio de pago.",
+      "fecha": "2026-11-04T21:10:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,22 @@
+# Raíz del repositorio PulsoFest (cada carpeta tiene además su propio .gitignore)
+
+# Secretos: NUNCA al repositorio
+.env
+.env.*
+!.env.example
+!.env.prod.example
+!.env.production.example
+*.pem
+
+# Generados
+node_modules/
+dist/
+coverage/
+target/
+
+# Editores / sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

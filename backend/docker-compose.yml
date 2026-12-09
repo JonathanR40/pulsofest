@@ -1,0 +1,36 @@
+# ============================================================================
+# DESARROLLO (tu PC): solo levanta MySQL. El backend lo corres con IntelliJ o
+# "mvn spring-boot:run" y se conecta a localhost:3307.
+#
+#   docker compose up -d        -> enciende MySQL (queda corriendo de fondo)
+#   docker compose ps           -> ver si está "healthy"
+#   docker compose down         -> apagar (los datos se conservan en el volumen)
+#   docker compose down -v      -> apagar y BORRAR la BD (vuelve a sembrar al iniciar)
+#
+# Puede convivir con docker-compose.prod.yml: usan nombres de proyecto,
+# contenedores y volúmenes distintos.
+# ============================================================================
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: pulsofest-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      MYSQL_DATABASE: pulsofest
+      MYSQL_USER: ${DB_USER:-pulsofest}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-pulsofest123}
+      TZ: America/Santiago
+    ports:
+      # 127.0.0.1 = solo accesible desde este PC, NO desde la red (3307 porque el 3306 suele estar ocupado)
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:

@@ -1,0 +1,60 @@
+# ===========================================================
+# application.yml — Configuración del backend PulsoFest
+#
+# Todos los valores sensibles se leen de VARIABLES DE ENTORNO.
+# Lo que va después de ":" es el valor por defecto, SOLO para desarrollo
+# local (tu PC). En AWS los valores reales vienen de .env.prod.
+# ===========================================================
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: pulsofest-api
+  datasource:
+    # MySQL en el puerto 3307 (el 3306 suele estar ocupado en Duoc).
+    # DB_PARAMS permite cambiar los parámetros de conexión en producción.
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:pulsofest}?${DB_PARAMS:createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago}
+    username: ${DB_USER:pulsofest}
+    password: ${DB_PASSWORD:pulsofest123}
+  jpa:
+    hibernate:
+      # update: crea o ajusta las tablas a partir de las clases @Entity.
+      # (En un sistema grande se usaría "validate" + migraciones con Flyway)
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+
+# Swagger: activo en desarrollo. En producción se apaga con SWAGGER_ENABLED=false
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    operations-sorter: method
+    display-request-duration: true
+  default-produces-media-type: application/json
+
+app:
+  jwt:
+    # Mínimo 32 caracteres. Si se deja vacío se genera una clave aleatoria al iniciar
+    # (los tokens dejan de servir cada vez que se reinicia la API).
+    secret: ${JWT_SECRET:}
+    # Token de ACCESO: corto, se envía en cada petición
+    access-minutes: ${JWT_ACCESS_MINUTES:30}
+    # Token de RENOVACIÓN: largo, solo sirve para pedir un nuevo token de acceso
+    refresh-days: ${JWT_REFRESH_DAYS:7}
+  cors:
+    # Orígenes (sitios web) que pueden llamar a la API desde el navegador, separados por coma
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed:
+    # Usuarios que se crean la PRIMERA vez (tabla de usuarios vacía)
+    admin-email: ${ADMIN_EMAIL:admin@pulsofest.com}
+    admin-password: ${ADMIN_PASSWORD:admin123}
+    user-email: ${DEMO_USER_EMAIL:usuario@pulsofest.com}
+    user-password: ${DEMO_USER_PASSWORD:usuario123}
